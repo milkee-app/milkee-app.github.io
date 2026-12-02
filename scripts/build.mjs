@@ -62,7 +62,7 @@ function article(lang, slug) {
   if (['storage','legal','terms'].includes(slug)) refs.push([site.milkStorage,l.source],[site.faq,l.faqSource]);
   if (['privacy','legal'].includes(slug)) refs.push(['https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement',l.privacySource]);
   if (slug==='legal') refs.push(['https://support.github.com/',l.hostContact]);
-  if (slug==='privacy') refs.push([url(lang,'delete-account'),c.pages['delete-account'].title],['https://supabase.com/privacy','Supabase'],['https://posthog.com/privacy','PostHog'],['https://policies.google.com/privacy','Google'],['https://www.apple.com/legal/privacy/','Apple'],['https://www.cnil.fr/','CNIL']);
+  if (slug==='privacy') refs.push([url(lang,'delete-account'),c.pages['delete-account'].title],['https://supabase.com/privacy','Supabase'],['https://posthog.com/privacy','PostHog'],['https://sentry.io/privacy/','Sentry'],['https://policies.google.com/privacy','Google'],['https://www.apple.com/legal/privacy/','Apple'],['https://www.cnil.fr/','CNIL']);
   if (slug==='support') refs.push([site.repository+'/issues','GitHub Issues']);
   if (slug==='delete-account') refs.push([url(lang,'privacy'),c.pages.privacy.title]);
   refs.push([site.github,l.contact]);
