@@ -60,6 +60,9 @@ for(const lang of ['fr','en','es','zh','ka']) {
     assert(home.includes(`app-${screen}-fr.png?v=`), `Missing versioned screenshot: ${lang}/${screen}`);
   }
   assert.equal((home.match(/name="preview"/g)||[]).length,3, `Preview group: ${lang}`);
+  const guide = await readFile(new URL(`${lang}/storage/index.html`,root),'utf8');
+  assert(guide.includes('lllfrance.org/') && guide.includes('cofam-allaitement.org/'), `Missing LLL/CoFAM sources: ${lang}`);
+  assert(!guide.includes('cdc.gov') && !home.includes('cdc.gov'), `Obsolete storage source: ${lang}`);
   const deletion = await readFile(new URL(`${lang}/delete-account/index.html`,root),'utf8');
   assert(deletion.includes('class="notice"'), `Deletion limitations must remain prominent: ${lang}`);
 }

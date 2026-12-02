@@ -6,8 +6,8 @@ export const site = {
   github: 'https://github.com/milkee-app',
   repository: 'https://github.com/milkee-app/milkee-app.github.io',
   store: 'https://play.google.com/store/apps/details?id=com.milkee.mobile',
-  cdc: 'https://www.cdc.gov/breastfeeding/breast-milk-preparation-and-storage/handling-breastmilk.html',
-  faq: 'https://www.cdc.gov/breastfeeding/php/guidelines-recommendations/faqs.html',
+  milkStorage: 'https://www.lllfrance.org/vous-informer/fonds-documentaire/autres-textes-lll/1570-tableau-comparatif-des-durees-de-conservation-du-lait',
+  faq: 'https://www.cofam-allaitement.org/recueil-transport-et-conservation-du-lait-maternel/',
 };
 const assetVersions = Object.fromEntries(await Promise.all(['site.css','app-home-fr.png','app-inventory-fr.png','app-sharing-fr.png'].map(async name => [name, createHash('sha256').update(await readFile(new URL(`../assets/${name}`,import.meta.url))).digest('hex').slice(0,12)])));
 const asset = name => `${site.url}/assets/${name}?v=${assetVersions[name]}`;
@@ -59,7 +59,7 @@ function home(lang) {
 function article(lang, slug) {
   const c = content[lang], p = c.pages[slug], l=c.labels;
   let refs = [];
-  if (['storage','legal','terms'].includes(slug)) refs.push([site.cdc,l.source],[site.faq,l.faqSource]);
+  if (['storage','legal','terms'].includes(slug)) refs.push([site.milkStorage,l.source],[site.faq,l.faqSource]);
   if (['privacy','legal'].includes(slug)) refs.push(['https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement',l.privacySource]);
   if (slug==='legal') refs.push(['https://support.github.com/',l.hostContact]);
   if (slug==='privacy') refs.push([url(lang,'delete-account'),c.pages['delete-account'].title],['https://supabase.com/privacy','Supabase'],['https://posthog.com/privacy','PostHog'],['https://policies.google.com/privacy','Google'],['https://www.apple.com/legal/privacy/','Apple'],['https://www.cnil.fr/','CNIL']);
@@ -84,5 +84,5 @@ await writeFile(new URL('../dist/index.html',import.meta.url),shell('fr','',home
 await writeFile(new URL('../dist/404.html',import.meta.url),chooser.replace('<title>Milkee · Choose your language</title>','<title>Milkee · 404</title>').replace('</head>','<meta name="robots" content="noindex"></head>').replace('<h1>Every pouch counts.</h1>','<h1>404</h1><p>Page not found · Page introuvable · Página no encontrada · 页面未找到 · გვერდი ვერ მოიძებნა</p>'));
 await writeFile(new URL('../dist/.nojekyll',import.meta.url),'');
 await writeFile(new URL('../dist/robots.txt',import.meta.url),`User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
-await writeFile(new URL('../dist/sitemap.xml',import.meta.url),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${languages.flatMap(lang=>slugs.map(slug=>`<url><loc>${url(lang,slug)}</loc><lastmod>2026-11-26</lastmod></url>`)).join('')}</urlset>`);
+await writeFile(new URL('../dist/sitemap.xml',import.meta.url),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${languages.flatMap(lang=>slugs.map(slug=>`<url><loc>${url(lang,slug)}</loc><lastmod>2026-12-02</lastmod></url>`)).join('')}</urlset>`);
 console.log(`Built ${languages.length * slugs.length} translated pages, homepage and 404.`);
