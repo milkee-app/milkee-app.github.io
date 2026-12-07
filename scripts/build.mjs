@@ -84,5 +84,5 @@ await writeFile(new URL('../dist/index.html',import.meta.url),shell('fr','',home
 await writeFile(new URL('../dist/404.html',import.meta.url),chooser.replace('<title>Milkee · Choose your language</title>','<title>Milkee · 404</title>').replace('</head>','<meta name="robots" content="noindex"></head>').replace('<h1>Every pouch counts.</h1>','<h1>404</h1><p>Page not found · Page introuvable · Página no encontrada · 页面未找到 · გვერდი ვერ მოიძებნა</p>'));
 await writeFile(new URL('../dist/.nojekyll',import.meta.url),'');
 await writeFile(new URL('../dist/robots.txt',import.meta.url),`User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
-await writeFile(new URL('../dist/sitemap.xml',import.meta.url),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${languages.flatMap(lang=>slugs.map(slug=>`<url><loc>${url(lang,slug)}</loc><lastmod>2026-12-02</lastmod></url>`)).join('')}</urlset>`);
+await writeFile(new URL('../dist/sitemap.xml',import.meta.url),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${languages.flatMap(lang=>slugs.map(slug=>`<url><loc>${url(lang,slug)}</loc><lastmod>2026-12-07</lastmod></url>`)).join('')}</urlset>`);
 console.log(`Built ${languages.length * slugs.length} translated pages, homepage and 404.`);
