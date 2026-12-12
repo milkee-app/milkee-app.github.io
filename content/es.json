@@ -1,16 +1,69 @@
 {
   "name":"Español", "tagline":"Cada bolsa cuenta.",
-  "description":"Milkee te ayuda a seguir tu reserva de leche materna, sus lugares de conservación y el acceso de las personas que cuidan de tu bebé.",
+  "description":"Controla tu reserva de leche materna, identifica qué bolsas usar primero y comparte el seguimiento con quienes cuidan de tu bebé.",
   "nav":["La aplicación","Conservación","Ayuda"],
-  "labels": {"skip":"Ir al contenido","language":"Idioma","download":"Disponible en Google Play","learn":"Descubrir la conservación","eyebrow":"Tu reserva, con menos preocupaciones","features":"Un poco menos de carga mental.","featureIntro":"De la extracción a la siguiente toma, reúne la información en un solo lugar.","guideTitle":"Referencias claras. Límites explicados.","guideIntro":"Milkee utiliza la tabla comparativa de LLL France, incluidas las referencias de la CoFAM. Comprueba las temperaturas y la higiene de extracción.","guideLink":"Leer la guía y sus fuentes","example":"Vista de la app en francés · datos de demostración","screenAlt":"Pantalla de inicio de Milkee en francés con una reserva ficticia y las bolsas que deben usarse primero","footer":"Para organizar el día a día, bolsa a bolsa.","updated":"Actualizado el 7 de diciembre de 2026","back":"Inicio","resources":"Más información","contact":"Perfil de GitHub","source":"Tabla comparativa de LLL France","faqSource":"Recomendaciones de la CoFAM","privacySource":"Privacidad del alojamiento GitHub","contents":"En esta página","deletionNoticeTitle":"Fuera de la aplicación","deletionNotice":"Puedes eliminar tu cuenta desde Milkee. Este sitio todavía no ofrece un formulario ni un canal privado para solicitar la eliminación sin acceder a la app.","hostContact":"Contacto del alojamiento GitHub","previewTitle":"Un vistazo a tu día a día","previewScreens":["Inicio","Inventario","Compartir"],"previewAlts":["Pantalla de inicio actual de Milkee con datos de demostración","Inventario de Milkee con bolsas y fechas ficticias","Pantalla de uso compartido de Milkee con personas ficticias"],"privacyTitle":"Tú sigues decidiendo.","privacyText":"Tú eliges con quién compartir tu reserva. Las estadísticas de uso son opcionales. Los diagnósticos técnicos automáticos ayudan a corregir fallos en las versiones que los incluyen.","privacyLink":"Conoce tus opciones","ctaTitle":"Tu reserva organizada.\nUna preocupación menos.","ctaText":"Encuentra Milkee en Android y sigue tu reserva, bolsa a bolsa.","platform":"Para Android","guideEyebrow":"Entender la conservación"},
-  "features":[["Toda tu reserva de un vistazo","Consulta volúmenes, fechas de extracción y bolsas prioritarias en el frigorífico, el congelador o tus propios lugares."],["Compartir con las personas adecuadas","Comparte la reserva con otro progenitor o una persona de confianza y elige los lugares a los que puede acceder."],["Recordatorios e historial","Sigue las entradas, traslados y usos. Activa las notificaciones si deseas recordatorios de vencimiento."]],
+  "labels": {
+    "skip": "Ir al contenido",
+    "language": "Idioma",
+    "download": "Disponible en Google Play",
+    "features": "Milkee en tu día a día",
+    "guideTitle": "Tiempos de conservación",
+    "guideIntro": "Estos plazos máximos para la leche recién extraída en condiciones higiénicas no se pueden sumar. Consulta la guía para conocer las condiciones y las recomendaciones de LLL France y la CoFAM.",
+    "guideLink": "Leer la guía y sus fuentes",
+    "example": "Vista de la app en francés · datos de demostración",
+    "footer": "Para organizar el día a día, bolsa a bolsa.",
+    "updated": "Actualizado el 7 de diciembre de 2026",
+    "back": "Inicio",
+    "resources": "Más información",
+    "contact": "Perfil de GitHub",
+    "source": "Tabla comparativa de LLL France",
+    "faqSource": "Recomendaciones de la CoFAM",
+    "privacySource": "Privacidad del alojamiento GitHub",
+    "contents": "En esta página",
+    "deletionNoticeTitle": "Fuera de la aplicación",
+    "deletionNotice": "Puedes eliminar tu cuenta desde Milkee. Este sitio todavía no ofrece un formulario ni un canal privado para solicitar la eliminación sin acceder a la app.",
+    "hostContact": "Contacto del alojamiento GitHub",
+    "previewTitle": "Un vistazo a tu día a día",
+    "previewScreens": [
+      "Inicio",
+      "Inventario",
+      "Compartir"
+    ],
+    "previewAlts": [
+      "Pantalla de inicio de Milkee con datos de demostración",
+      "Inventario de Milkee con bolsas y fechas ficticias",
+      "Pantalla de uso compartido de Milkee con personas ficticias"
+    ],
+    "privacyTitle": "Tú eliges quién tiene acceso",
+    "privacyText": "Tú eliges con quién compartir tu reserva. Las estadísticas de uso son opcionales. Los diagnósticos técnicos automáticos ayudan a corregir fallos en las versiones que los incluyen.",
+    "privacyLink": "Conoce tus opciones",
+    "ctaTitle": "Milkee para Android",
+    "explore": "Ver la app",
+    "primaryNav": "Navegación principal",
+    "footerNav": "Enlaces útiles",
+    "revised": "Actualizado el 13 de diciembre de 2026"
+  },
+  "features": [
+    [
+      "Tu reserva de un vistazo",
+      "Consulta la cantidad de leche disponible y qué bolsas usar primero. Activa los avisos para recibir un recordatorio antes de que caduquen."
+    ],
+    [
+      "Cada bolsa en su lugar",
+      "Consulta la fecha de extracción, el volumen y la caducidad de cada bolsa. Sigue sus traslados entre el frigorífico, el congelador y otros lugares."
+    ],
+    [
+      "Compartir con las personas adecuadas",
+      "Comparte la reserva con otro progenitor o una persona de confianza y elige los lugares a los que puede acceder."
+    ]
+  ],
   "metrics":[["8 horas","A temperatura ambiente","Menos de 27 °C · leche fresca"],["8 días","En el frigorífico","4 °C o menos · leche fresca"],["12 meses","En el congelador","−18 °C o menos"]],
   "pages":{
     "storage":{"title":"Conservar la leche materna","intro":"Comprende las referencias de LLL France y cómo Milkee calcula los plazos.","sections":[
       ["Leche recién extraída","Para leche fresca extraída con cuidado: hasta 8 horas por debajo de 27 °C, 4 horas entre 27 y 32 °C, 8 días refrigerada a 4 °C y 12 meses congelada a −18 °C. Estas recomendaciones no indican un plazo por encima de 32 °C. Con acumuladores congelados, Milkee usa las 24 horas de nevera portátil de la ABM en la misma tabla. Son límites, no objetivos, y no se suman. Refrigera pronto si no vas a utilizar la leche próximamente."],
       ["Descongelar y calentar","La tabla de LLL France prevé 24 horas refrigerada tras descongelarla, sin volver a congelar. Milkee cuenta desde la salida del congelador, como indica el texto actual de la CoFAM. Para leche calentada o llevada a temperatura ambiente, mantiene un límite prudente de 2 horas. La app no sigue los restos de un biberón empezado. No uses microondas."],
-      ["Decisiones prudentes de Milkee","Los valores iniciales son 8 días en frigorífico y 12 meses en congelador. Los avisos calculan 30 días por mes: 360 días de congelación. Siempre prevalece el límite más corto. Se conservan los ajustes anteriores más estrictos y aumentar una duración nunca prolonga fechas ya registradas. Si se desconoce cuándo se congeló una bolsa registrada directamente en el congelador, se cuenta desde la extracción."],
-      ["Traslados, mezclas y ajustes","El nombre del lugar no determina su temperatura: configura sus condiciones físicas. Mover una bolsa vencida no la vuelve válida. Una mezcla conserva el plazo más corto; enfría la leche fresca antes de mezclarla con leche fría. Acortar un ajuste reduce los plazos; alargarlo no amplía los de bolsas existentes. La primera congelación de leche fresca aún válida genera un plazo de congelación sujeto a límites heredados."],
+      ["Decisiones prudentes de Milkee","Los valores iniciales son 8 días en frigorífico y 12 meses en congelador. Los avisos calculan 30 días por mes: 360 días de congelación. Siempre prevalece el límite más corto. Actualizar la app no cambia las fechas registradas. Si se desconoce cuándo se congeló una bolsa registrada directamente en el congelador, se cuenta desde la extracción."],
+      ["Traslados, mezclas y ajustes","El nombre del lugar no determina su temperatura: configura sus condiciones físicas. Mover una bolsa vencida no la vuelve válida. Una mezcla conserva el plazo más corto; enfría la leche fresca antes de mezclarla con leche fría. La primera congelación de leche fresca aún válida genera un plazo de congelación sujeto a límites heredados.\n\nAcortar un plazo puede adelantar la caducidad. Desde la versión 1.0.9, si el propietario amplía el plazo sin cambiar las condiciones, Milkee puede recalcular la caducidad de las bolsas aún vigentes que seguían el ajuste anterior. La fecha de inicio se mantiene. Se excluyen la leche descongelada o calentada y las bolsas con límites especiales. Las ampliaciones desde versiones anteriores conservan las fechas existentes."],
       ["Lo que no puede comprobar la app","Milkee sigue bolsas y no el contacto del biberón con la boca: registrar un volumen utilizado no controla sus restos. Comprueba temperaturas, higiene, cadena de frío y datos introducidos. Las notificaciones dependen del teléfono y no garantizan un aviso a tiempo."],
       ["Tu situación tiene prioridad","Estas referencias son para uso doméstico con bebés sanos nacidos a término, higiene cuidadosa y temperaturas verificadas. Para bebés prematuros, enfermos u hospitalizados, sigue al equipo sanitario. Milkee no certifica la calidad de la leche y es independiente de LLL France y CoFAM. Los centros de cuidado pueden exigir normas más estrictas."]
     ]},
@@ -36,8 +89,8 @@
     "legal":{"title":"Información legal","intro":"Edición, alojamiento y referencias del sitio.","sections":[
       ["Edición y contacto público","El sitio y la aplicación Milkee son publicados por la cuenta de GitHub milkee-app. El perfil enlazado es el contacto público. Usa el soporte integrado para solicitudes privadas sobre tu cuenta."],
       ["Alojamiento","GitHub Pages, un servicio de GitHub, Inc., aloja el sitio. Sus datos y contacto oficiales están en los enlaces siguientes. Este sitio no recibe los registros de tu reserva."],
-      ["Referencias e independencia","Las pautas enlazan las publicaciones originales de los Centers for Disease Control and Prevention (LLL France / CoFAM). Milkee no está afiliado a los LLL France / CoFAM ni a Google. Las traducciones y explicaciones son de Milkee y no son traducciones oficiales de los LLL France / CoFAM. Google Play y las marcas citadas pertenecen a sus titulares."],
-      ["Información de salud","El contenido informa y ayuda a organizar. No es asesoramiento médico personalizado, certificación sanitaria ni garantía de seguridad de la leche. Consulta a un profesional sobre tu situación. Fuentes consultadas el 25 de noviembre de 2026."]
+      ["Referencias e independencia","Las pautas enlazan las publicaciones originales de LLL France y la CoFAM. Milkee no está afiliado a LLL France, a la CoFAM ni a Google. Las traducciones y explicaciones son de Milkee y no son traducciones oficiales de LLL France ni de la CoFAM. Google Play y las marcas citadas pertenecen a sus titulares."],
+      ["Información de salud","El contenido informa y ayuda a organizar. No es asesoramiento médico personalizado, certificación sanitaria ni garantía de seguridad de la leche. Consulta a un profesional sobre tu situación. Fuentes consultadas el 13 de diciembre de 2026."]
     ]},
     "support":{"title":"Ayuda y preguntas frecuentes","intro":"Primeros pasos y formas de obtener ayuda.","sections":[
       ["¿Cómo empezar?","Instala Milkee desde Google Play, crea una cuenta y comprueba las condiciones físicas de tus lugares. Registra las fechas y volúmenes reales. Las capturas utilizan datos de demostración y pueden diferir de tu versión."],

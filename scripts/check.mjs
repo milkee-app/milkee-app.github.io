@@ -66,4 +66,22 @@ for(const lang of ['fr','en','es','zh','ka']) {
   const deletion = await readFile(new URL(`${lang}/delete-account/index.html`,root),'utf8');
   assert(deletion.includes('class="notice"'), `Deletion limitations must remain prominent: ${lang}`);
 }
+
+for(const lang of ['fr','en','es','zh','ka']) {
+  const page = slug => readFile(new URL(`${lang}/${slug ? slug + '/' : ''}index.html`,root),'utf8');
+  const home = await page('');
+  assert.match(home, /milkee-family\.webp\?v=[0-9a-f]{12}/);
+  const screens = ['home', 'inventory', 'sharing'];
+  for(const name of screens) {
+    assert(home.includes(`aria-controls="panel-${name} screen-${name}"`));
+    assert(home.includes(`id="panel-${name}"`) && home.includes(`id="screen-${name}"`));
+  }
+  assert.equal((home.match(/type="radio"[^>]+checked/g)||[]).length,1);
+  assert(!home.includes('<script'), 'The demo must remain usable without JS');
+  const nav = [...home.matchAll(/<nav[^>]* aria-label="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(nav).size,nav.length,'Each navigation landmark needs a distinct name');
+  assert.match(await page('storage'),/1\.0\.9/, 'Storage settings differ between mobile versions');
+  assert.doesNotMatch(await page('legal'), /Centers for Disease Control|美国疾病控制与预防中心/);
+}
+
 console.log(`Checked ${count} HTML files: local links, fragments, language parity, metadata, image alternatives and public identity.`);

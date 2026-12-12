@@ -1,22 +1,75 @@
 {
   "name": "Français", "tagline": "Chaque poche compte.",
-  "description": "Milkee vous aide à suivre votre stock de lait maternel, ses lieux de conservation et son partage avec les personnes qui prennent soin de votre bébé.",
+  "description": "Gardez un œil sur votre réserve de lait maternel, repérez les poches à utiliser en premier et partagez le suivi avec vos proches.",
   "nav": ["L’application", "Conservation", "Aide"],
-  "labels": {"skip":"Aller au contenu","language":"Langue","download":"Disponible sur Google Play","learn":"Découvrir la conservation","eyebrow":"Votre réserve, l’esprit plus léger","features":"Un peu moins de charge mentale.","featureIntro":"Du tirage au prochain biberon, gardez vos repères au même endroit.","guideTitle":"Des repères clairs. Des limites expliquées.","guideIntro":"Les repères de Milkee suivent le tableau comparatif de LLL France, notamment la CoFAM. Vérifiez les températures et les conditions de recueil.","guideLink":"Lire le guide et ses sources","example":"Aperçu de l’app en français · données de démonstration","screenAlt":"Écran d’accueil de Milkee montrant la réserve et les poches à utiliser en priorité, avec des données fictives","footer":"Pour organiser le quotidien, poche après poche.","updated":"Mis à jour le 7 décembre 2026","back":"Accueil","resources":"Pour aller plus loin","contact":"Profil GitHub","source":"Tableau comparatif de LLL France","faqSource":"Recommandations de la CoFAM","privacySource":"Confidentialité de l’hébergeur GitHub","contents":"Sur cette page","deletionNoticeTitle":"En dehors de l’application","deletionNotice":"La suppression du compte est disponible dans Milkee. Ce site ne propose pas encore de formulaire ni de canal privé pour demander une suppression sans accéder à l’application.","hostContact":"Contact de l’hébergeur GitHub","previewTitle":"Un aperçu de votre quotidien","previewScreens":["Accueil","Inventaire","Partage"],"previewAlts":["Écran d’accueil actuel de Milkee, avec des données de démonstration","Inventaire Milkee avec des poches et leurs échéances fictives","Écran de partage Milkee avec des personnes fictives"],"privacyTitle":"Des choix qui restent les vôtres.","privacyText":"Vous choisissez avec qui partager votre réserve. Les statistiques d’usage sont facultatives. Des diagnostics techniques automatiques aident à corriger les plantages dans les versions qui les intègrent.","privacyLink":"Comprendre vos choix","ctaTitle":"Une réserve organisée.\nUn peu d’esprit libéré.","ctaText":"Retrouvez Milkee sur Android et gardez vos repères, poche après poche.","platform":"Pour Android","guideEyebrow":"Comprendre la conservation"},
-  "features": [["Tout votre stock, en un regard", "Retrouvez les volumes, les dates de tirage et les poches à utiliser en priorité, au frigo, au congélateur ou dans vos lieux personnalisés."], ["À plusieurs, avec les bons accès", "Partagez votre réserve avec un autre parent ou une personne de confiance et choisissez les lieux accessibles."], ["Des rappels et un historique", "Suivez les ajouts, déplacements et utilisations. Activez les notifications si vous souhaitez recevoir des rappels d’échéance."]],
+  "labels": {
+    "skip": "Aller au contenu",
+    "language": "Langue",
+    "download": "Disponible sur Google Play",
+    "features": "Milkee au quotidien",
+    "guideTitle": "Les durées de conservation",
+    "guideIntro": "Pour du lait frais recueilli avec soin, ces durées maximales ne se cumulent pas. Consultez le guide pour les conditions détaillées et les recommandations de LLL France et de la CoFAM.",
+    "guideLink": "Lire le guide et ses sources",
+    "example": "Aperçu de l’app en français · données de démonstration",
+    "footer": "Pour organiser le quotidien, poche après poche.",
+    "updated": "Mis à jour le 7 décembre 2026",
+    "back": "Accueil",
+    "resources": "Pour aller plus loin",
+    "contact": "Profil GitHub",
+    "source": "Tableau comparatif de LLL France",
+    "faqSource": "Recommandations de la CoFAM",
+    "privacySource": "Confidentialité de l’hébergeur GitHub",
+    "contents": "Sur cette page",
+    "deletionNoticeTitle": "En dehors de l’application",
+    "deletionNotice": "La suppression du compte est disponible dans Milkee. Ce site ne propose pas encore de formulaire ni de canal privé pour demander une suppression sans accéder à l’application.",
+    "hostContact": "Contact de l’hébergeur GitHub",
+    "previewTitle": "Un aperçu de votre quotidien",
+    "previewScreens": [
+      "Accueil",
+      "Inventaire",
+      "Partage"
+    ],
+    "previewAlts": [
+      "Écran d’accueil de Milkee avec des données de démonstration",
+      "Inventaire Milkee avec des poches et leurs échéances fictives",
+      "Écran de partage Milkee avec des personnes fictives"
+    ],
+    "privacyTitle": "Votre réserve, vos accès",
+    "privacyText": "Vous choisissez avec qui partager votre réserve. Les statistiques d’usage sont facultatives. Des diagnostics techniques automatiques aident à corriger les plantages dans les versions qui les intègrent.",
+    "privacyLink": "Comprendre vos choix",
+    "ctaTitle": "Retrouvez Milkee sur Android",
+    "explore": "Voir l’app",
+    "primaryNav": "Navigation principale",
+    "footerNav": "Liens utiles",
+    "revised": "Mis à jour le 13 décembre 2026"
+  },
+  "features": [
+    [
+      "Votre réserve en un coup d’œil",
+      "Consultez le volume disponible et les poches à utiliser en priorité. Activez les rappels pour recevoir une alerte avant chaque échéance."
+    ],
+    [
+      "Chaque poche à sa place",
+      "Retrouvez la date de tirage, le volume et l’échéance de chaque poche. Suivez ses déplacements entre le frigo, le congélateur et vos autres lieux."
+    ],
+    [
+      "Choisissez qui voit quoi",
+      "Partagez votre réserve avec un autre parent ou une personne de confiance et choisissez les lieux accessibles."
+    ]
+  ],
   "metrics": [["8 h", "À température ambiante", "Moins de 27 °C · lait frais"], ["8 jours", "Au réfrigérateur", "4 °C ou moins · lait frais"], ["12 mois", "Au congélateur", "−18 °C ou moins"]],
   "pages": {
     "storage": {"title":"Conserver le lait maternel", "intro":"Comprendre les repères de LLL France et les choix de calcul de Milkee.", "sections":[
       ["Les repères pour le lait fraîchement tiré", "Pour du lait frais recueilli avec soin : jusqu’à 8 h sous 27 °C, 4 h entre 27 et 32 °C, 8 jours au réfrigérateur à 4 °C et 12 mois au congélateur à −18 °C. Au-delà de 32 °C, ces recommandations ne donnent pas de délai. En glacière avec pains de glace congelés, Milkee retient les 24 h indiquées par l’ABM dans le même tableau. Ce sont des limites, pas des objectifs, et elles ne se cumulent pas. Réfrigérez rapidement le lait qui ne sera pas utilisé prochainement."],
       ["Décongélation et réchauffement", "Le tableau LLL France prévoit 24 h au réfrigérateur après décongélation, sans recongélation. Milkee compte dès la sortie du congélateur, conformément au texte actuel de la CoFAM. Pour le lait réchauffé ou revenu à température ambiante, l’app garde une limite prudente de 2 h. Elle ne suit pas les restes d’un biberon entamé. Évitez le micro-ondes."],
-      ["Les choix prudents de Milkee", "Le réglage par défaut est de 8 jours au frigo et 12 mois au congélateur. Un mois vaut 30 jours pour les rappels, soit 360 jours de congélation. Une limite plus courte reste prioritaire. Les durées existantes plus strictes sont conservées et les dates déjà enregistrées ne sont jamais prolongées lors d’une augmentation. Une poche ajoutée directement au congélateur est datée depuis le tirage si la date de congélation est inconnue."],
-      ["Déplacer, fusionner et régler les lieux", "Le nom d’un lieu ne définit pas sa température : renseignez ses conditions physiques. Un déplacement ne rend jamais valide une poche expirée. Une fusion conserve la limite la plus courte ; refroidissez le lait frais avant de le mélanger à du lait froid. Raccourcir un réglage réduit les échéances ; l’allonger ne prolonge pas les poches existantes. La première congélation d’un lait frais encore valide crée une échéance de congélation, sous réserve des limites déjà héritées."],
+      ["Les choix prudents de Milkee", "Le réglage par défaut est de 8 jours au frigo et 12 mois au congélateur. Un mois vaut 30 jours pour les rappels, soit 360 jours de congélation. Une limite plus courte reste prioritaire. Une mise à jour de l’application ne change pas les échéances enregistrées. Une poche ajoutée directement au congélateur est datée depuis le tirage si la date de congélation est inconnue."],
+      ["Déplacer, fusionner et régler les lieux", "Le nom d’un lieu ne définit pas sa température : renseignez ses conditions physiques. Un déplacement ne rend jamais valide une poche expirée. Une fusion conserve la limite la plus courte ; refroidissez le lait frais avant de le mélanger à du lait froid. La première congélation d’un lait frais encore valide crée une échéance de congélation, sous réserve des limites déjà héritées.\n\nRéduire la durée d’un lieu peut avancer les échéances. À partir de la version 1.0.9, si le propriétaire allonge cette durée sans changer les conditions du lieu, Milkee peut recalculer les échéances des poches encore valides qui suivaient l’ancien réglage. Le point de départ reste le même. Les poches décongelées, réchauffées ou soumises à une limite particulière sont exclues. Une augmentation depuis une ancienne version conserve les échéances existantes."],
       ["Ce que l’app ne sait pas vérifier", "Milkee suit des poches, pas le contact d’un biberon avec la bouche : enregistrer un volume utilisé ne déclenche pas un suivi des restes de biberon. Les températures, l’hygiène, les interruptions de la chaîne du froid et l’exactitude des saisies restent à vérifier. Les notifications dépendent du téléphone et ne garantissent pas une alerte à temps."],
       ["Votre situation passe avant le compteur", "Ces repères concernent un usage domestique pour un bébé né à terme et en bonne santé, avec une hygiène soignée et des températures vérifiées. Pour un bébé prématuré, malade ou hospitalisé, suivez l’équipe soignante. Milkee ne certifie pas la qualité du lait et reste indépendant de LLL France et de la CoFAM. Les consignes d’un lieu de garde peuvent être plus strictes."]
     ]},
     "privacy": {"title":"Politique de confidentialité", "intro":"Ce que le site et l’application traitent, et les choix dont vous disposez.", "sections":[
       ["Contact et périmètre", "Milkee est publié par le compte GitHub milkee-app. Pour une demande concernant vos données, utilisez le support intégré à l’application. Le profil GitHub est le contact public ; ne publiez jamais d’email, d’identifiant de compte, de données de santé ou de code de connexion dans une issue publique."],
-      ["Ce site", "Le site ne comporte ni compte utilisateur, ni publicité, ni outil de mesure d’audience, ni cookie ajouté par Milkee. Les polices et images sont servies avec le site. GitHub Pages héberge les pages et peut traiter des données techniques de connexion, notamment l’adresse IP, selon sa propre politique. Les liens externes vers Google Play, GitHub et le LLL France / CoFAM relèvent de leurs politiques respectives."],
+      ["Ce site", "Le site ne comporte ni compte utilisateur, ni publicité, ni outil de mesure d’audience, ni cookie ajouté par Milkee. Les polices et images sont servies avec le site. GitHub Pages héberge les pages et peut traiter des données techniques de connexion, notamment l’adresse IP, selon sa propre politique. Les liens externes vers Google Play, GitHub, LLL France et la CoFAM relèvent de leurs politiques respectives."],
       ["Les données de l’application", "Le fonctionnement du compte utilise l’email, un identifiant et les informations de profil fournies, ainsi que le fournisseur de connexion. Milkee enregistre les volumes, dates, lieux, opérations, partages et éventuelles notes saisis pour gérer votre réserve. Ces informations peuvent révéler des éléments sur l’allaitement : limitez les notes au nécessaire. L’app ne demande pas de numéro de téléphone. Les données du compte et de réserve sont synchronisées avec Supabase ; un cache local facilite l’usage de l’app."],
       ["Partage et notifications", "Les personnes que vous autorisez accèdent aux informations de réserve selon les droits et les lieux partagés. Vous pouvez révoquer leur accès, sans pouvoir effacer les copies qu’elles auraient déjà conservées. Les notifications nécessitent votre autorisation système. Les fonctions de support peuvent traiter vos messages, les informations techniques nécessaires et un identifiant de notification pour les réponses, selon leur configuration."],
       ["Analytics facultatifs et support", "Les analytics PostHog sont désactivés jusqu’à votre accord explicite par compte et appareil. Après accord, l’identifiant de compte et l’email peuvent être associés à un profil, et des événements d’usage, volumes, lieux, écrans et erreurs techniques peuvent être transmis. Il ne s’agit pas de statistiques anonymes. Les secrets et contenus libres sont filtrés. Le retrait dans Préférences bloque les futurs envois mais n’efface pas les données déjà reçues. Le support peut utiliser PostHog Conversations indépendamment de l’accord analytics : ne transmettez pas de mot de passe ni d’information médicale inutile."],
@@ -36,8 +89,8 @@
     "legal": {"title":"Informations légales", "intro":"Édition, hébergement et références du site Milkee.", "sections":[
       ["Édition et contact public", "Le site Milkee et l’application sont publiés par le compte GitHub milkee-app. Le profil GitHub ci-dessous constitue le contact public. Les demandes privées relatives au compte sont à adresser au support intégré à l’application."],
       ["Hébergement", "Ce site est hébergé par GitHub Pages, un service de GitHub, Inc. Les coordonnées et informations de l’hébergeur sont accessibles dans les liens officiels ci-dessous. Le site ne reçoit pas les données de votre réserve."],
-      ["Références et indépendance", "Les recommandations de conservation renvoient aux publications originales du Centers for Disease Control and Prevention (LLL France / CoFAM). Milkee n’est affilié ni au LLL France / CoFAM ni à Google. Les traductions et explications proposées ici sont celles de Milkee et ne sont pas des traductions officielles du LLL France / CoFAM. Google Play et les marques citées appartiennent à leurs titulaires."],
-      ["Informations de santé", "Les contenus ont un but informatif et d’organisation. Ils ne constituent pas un avis médical personnalisé, une certification sanitaire ou une garantie de sécurité du lait. Pour une situation particulière, consultez un professionnel de santé. Les sources ont été consultées le 25 novembre 2026."]
+      ["Références et indépendance", "Les recommandations de conservation renvoient aux publications originales de LLL France et de la CoFAM. Milkee n’est affilié ni à LLL France ni à la CoFAM ni à Google. Les traductions et explications proposées ici sont celles de Milkee et ne sont pas des traductions officielles de LLL France ou de la CoFAM. Google Play et les marques citées appartiennent à leurs titulaires."],
+      ["Informations de santé", "Les contenus ont un but informatif et d’organisation. Ils ne constituent pas un avis médical personnalisé, une certification sanitaire ou une garantie de sécurité du lait. Pour une situation particulière, consultez un professionnel de santé. Les sources ont été consultées le 13 décembre 2026."]
     ]},
     "support": {"title":"Aide et questions fréquentes", "intro":"Quelques repères pour commencer et trouver de l’aide.", "sections":[
       ["Comment commencer ?", "Installez Milkee depuis Google Play, créez un compte, puis vérifiez les conditions de conservation de vos lieux. Ajoutez vos poches avec leurs dates et volumes réels. Les captures du site présentent des données de démonstration et peuvent différer de votre version."],

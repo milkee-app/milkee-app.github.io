@@ -1,16 +1,69 @@
 {
   "name":"English", "tagline":"Every pouch counts.",
-  "description":"Milkee helps you keep track of your breast milk stash, storage locations and sharing with the people who care for your baby.",
+  "description":"Track your breast milk supply, see which pouches to use first and share your inventory with the people who care for your baby.",
   "nav":["The app","Milk storage","Help"],
-  "labels": {"skip":"Skip to content","language":"Language","download":"Get it on Google Play","learn":"Explore milk storage","eyebrow":"Your stash, a little less on your mind","features":"A little less to keep in your head.","featureIntro":"From pumping to the next feed, keep your bearings in one place.","guideTitle":"Clear guidance. Explained limits.","guideIntro":"Milkee uses the LLL France comparison table, including CoFAM guidance. Check temperatures and collection conditions.","guideLink":"Read the guide and its sources","example":"App preview in French · demonstration data","screenAlt":"Milkee home screen in French showing a sample milk stash and pouches to use first, with fictional data","footer":"Making everyday milk storage easier, one pouch at a time.","updated":"Updated 7 December 2026","back":"Home","resources":"Further reading","contact":"GitHub profile","source":"LLL France comparison table","faqSource":"CoFAM recommendations","privacySource":"GitHub hosting privacy policy","contents":"On this page","deletionNoticeTitle":"Outside the app","deletionNotice":"Account deletion is available in Milkee. This website does not yet provide a form or private contact channel to request deletion without accessing the app.","hostContact":"Contact the hosting provider GitHub","previewTitle":"A look at your everyday","previewScreens":["Home","Inventory","Sharing"],"previewAlts":["Current Milkee home screen with demonstration data","Milkee inventory with fictional pouches and expiry dates","Milkee sharing screen with fictional people"],"privacyTitle":"Choices that stay yours.","privacyText":"You choose who can access your stash. Usage statistics are optional. Automatic technical diagnostics help fix crashes in app versions that include them.","privacyLink":"Understand your choices","ctaTitle":"An organised stash.\nA little less on your mind.","ctaText":"Find Milkee on Android and keep track, one pouch at a time.","platform":"For Android","guideEyebrow":"Understanding milk storage"},
-  "features":[["Your whole stash at a glance","See volumes, pumping dates and pouches to use first, in the fridge, freezer or your own storage locations."],["Share with the right people","Share your stash with another parent or a trusted caregiver, and choose which locations they can access."],["Reminders and a shared history","Track additions, moves and use. Enable notifications if you would like reminders about storage deadlines."]],
+  "labels": {
+    "skip": "Skip to content",
+    "language": "Language",
+    "download": "Get it on Google Play",
+    "features": "A day with Milkee",
+    "guideTitle": "Breast milk storage times",
+    "guideIntro": "These maximum times apply to freshly expressed milk collected hygienically. They cannot be added together. See the guide for details and the LLL France and CoFAM recommendations.",
+    "guideLink": "Read the guide and its sources",
+    "example": "App preview in French · demonstration data",
+    "footer": "Making everyday milk storage easier, one pouch at a time.",
+    "updated": "Updated 7 December 2026",
+    "back": "Home",
+    "resources": "Further reading",
+    "contact": "GitHub profile",
+    "source": "LLL France comparison table",
+    "faqSource": "CoFAM recommendations",
+    "privacySource": "GitHub hosting privacy policy",
+    "contents": "On this page",
+    "deletionNoticeTitle": "Outside the app",
+    "deletionNotice": "Account deletion is available in Milkee. This website does not yet provide a form or private contact channel to request deletion without accessing the app.",
+    "hostContact": "Contact the hosting provider GitHub",
+    "previewTitle": "A look at your everyday",
+    "previewScreens": [
+      "Home",
+      "Inventory",
+      "Sharing"
+    ],
+    "previewAlts": [
+      "Milkee home screen with demo data",
+      "Milkee inventory with fictional pouches and expiry dates",
+      "Milkee sharing screen with fictional people"
+    ],
+    "privacyTitle": "You choose who has access",
+    "privacyText": "You choose who can access your stash. Usage statistics are optional. Automatic technical diagnostics help fix crashes in app versions that include them.",
+    "privacyLink": "Understand your choices",
+    "ctaTitle": "Get Milkee for Android",
+    "explore": "Explore the app",
+    "primaryNav": "Main navigation",
+    "footerNav": "Useful links",
+    "revised": "Updated 13 December 2026"
+  },
+  "features": [
+    [
+      "Your supply at a glance",
+      "See how much milk is available and which pouches to use first. Turn on reminders to get a heads-up before milk expires."
+    ],
+    [
+      "Find each pouch",
+      "Check the pumping date, volume and expiry of each pouch. Track moves between the fridge, freezer and other storage locations."
+    ],
+    [
+      "Share with the right people",
+      "Share your stash with another parent or a trusted caregiver, and choose which locations they can access."
+    ]
+  ],
   "metrics":[["8 hours","At room temperature","Below 27°C · fresh milk"],["8 days","In the refrigerator","4°C or below · fresh milk"],["12 months","In the freezer","−18°C or below"]],
   "pages":{
     "storage":{"title":"Storing breast milk","intro":"Understand the LLL France guidance and how Milkee calculates deadlines.","sections":[
       ["Freshly expressed milk","For carefully expressed fresh milk: up to 8 hours below 27°C, 4 hours at 27–32°C, 8 days refrigerated at 4°C, and 12 months frozen at −18°C. This guidance provides no storage time above 32°C. With frozen ice packs, Milkee uses the ABM’s 24-hour cooler limit from the same table. These are maximum limits, not targets, and cannot be added together. Refrigerate promptly unless milk will be used soon."],
       ["Thawing and warming","The LLL France table allows 24 hours refrigerated after thawing, without refreezing. Milkee starts at freezer removal, consistent with the current CoFAM text. Warmed milk or milk brought to room temperature keeps a conservative 2-hour limit. The app does not track leftovers from a started bottle. Do not microwave milk."],
-      ["Milkee’s cautious choices","Defaults are 8 days refrigerated and 12 months frozen. Reminder calculations use 30 days per month, or 360 days frozen. Earlier deadlines take priority. Stricter existing settings are preserved, and increasing a duration never extends recorded deadlines. Milk logged directly in a freezer is timed from expression if its freezing date is unknown."],
-      ["Moving, merging and storage settings","A location’s name does not establish its temperature: set its physical conditions. Moving expired milk never makes it valid again. Merging keeps the earliest limit; cool fresh milk before combining it with cold milk. Shorter settings reduce deadlines; longer settings do not extend existing pouches. First freezing of still-valid fresh milk creates a freezer deadline, subject to inherited limits."],
+      ["Milkee’s cautious choices","Defaults are 8 days refrigerated and 12 months frozen. Reminder calculations use 30 days per month, or 360 days frozen. Earlier deadlines take priority. Updating the app leaves recorded expiry dates unchanged. Milk logged directly in a freezer is timed from expression if its freezing date is unknown."],
+      ["Moving, merging and storage settings","A location’s name does not establish its temperature: set its physical conditions. Moving expired milk never makes it valid again. Merging keeps the earliest limit; cool fresh milk before combining it with cold milk. First freezing of still-valid fresh milk creates a freezer deadline, subject to inherited limits.\n\nShortening a storage time can bring expiry dates forward. From version 1.0.9, when the owner increases a duration under the same storage conditions, Milkee may recalculate expiry dates for unexpired pouches that followed the previous setting. The original start time stays the same. Thawed or warmed milk and pouches with special limits are excluded. Increases made in older versions preserve existing dates."],
       ["What the app cannot verify","Milkee tracks pouches, not bottle contact with a baby’s mouth: recording a used volume does not track bottle leftovers. You must check actual temperatures, hygiene, cold-chain interruptions and the accuracy of entries. Notifications depend on your phone and cannot guarantee an alert in time."],
       ["Your circumstances come first","These guidelines apply to home storage for healthy full-term babies, with careful hygiene and verified temperatures. For premature, ill or hospitalized babies, follow their care team. Milkee does not certify milk quality and is independent of LLL France and CoFAM. Childcare providers may require stricter rules."]
     ]},
@@ -36,8 +89,8 @@
     "legal":{"title":"Legal information","intro":"Publisher, hosting and references for the Milkee website.","sections":[
       ["Publisher and public contact","The Milkee website and app are published by the GitHub account milkee-app. The profile linked below is the public contact. Use in-app support for private requests concerning your account."],
       ["Hosting","This website is hosted on GitHub Pages, a service of GitHub, Inc. Official hosting information and contact details are available through the links below. This website does not receive your stash records."],
-      ["References and independence","Milk storage guidance links to original publications from the Centers for Disease Control and Prevention (LLL France / CoFAM). Milkee is not affiliated with the LLL France / CoFAM or Google. Translations and explanations here are provided by Milkee and are not official LLL France / CoFAM translations. Google Play and other cited brands belong to their respective owners."],
-      ["Health information","Content is for information and organization. It is not personalized medical advice, a health certification or a guarantee of milk safety. Ask a health professional about individual circumstances. Sources were consulted on November 25, 2026."]
+      ["References and independence","Milk storage guidance links to original publications from LLL France and CoFAM. Milkee is not affiliated with LLL France, CoFAM or Google. Translations and explanations here are provided by Milkee and are not official LLL France / CoFAM translations. Google Play and other cited brands belong to their respective owners."],
+      ["Health information","Content is for information and organization. It is not personalized medical advice, a health certification or a guarantee of milk safety. Ask a health professional about individual circumstances. Sources were consulted on December 13, 2026."]
     ]},
     "support":{"title":"Help and frequently asked questions","intro":"Get started and find the right support.","sections":[
       ["How do I start?","Install Milkee from Google Play, create an account and check the physical storage conditions for your locations. Add pouches using their real pumping dates and volumes. Website screenshots use demonstration data and may differ from your version."],
