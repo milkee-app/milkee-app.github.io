@@ -65,10 +65,13 @@ assert(homepage.includes('/fr/privacy/'), 'Root homepage must expose the privacy
 for(const lang of ['fr','en','es','zh','ka']) {
   const home = await readFile(new URL(`${lang}/index.html`,root),'utf8');
   for(const screen of ['home','inventory','sharing']) {
-    assert(home.includes(`id="preview-${screen}"`), `Missing product preview control: ${lang}/${screen}`);
+    assert(home.includes(`name="preview" value="${screen}" id="preview-${screen}"`), `Missing product preview control: ${lang}/${screen}`);
     assert(home.includes(`app-${screen}-fr.png?v=`), `Missing versioned screenshot: ${lang}/${screen}`);
   }
   assert.equal((home.match(/name="preview"/g)||[]).length,3, `Preview group: ${lang}`);
+  for (const destination of ['app', 'storage', 'support', 'privacy', 'google_play']) {
+    assert(home.includes(`data-audience-link="${destination}"`), `Missing tracking marker: ${lang}/${destination}`);
+  }
   const guide = await readFile(new URL(`${lang}/storage/index.html`,root),'utf8');
   assert(guide.includes('lllfrance.org/') && guide.includes('cofam-allaitement.org/'), `Missing LLL/CoFAM sources: ${lang}`);
   assert(!guide.includes('cdc.gov') && !home.includes('cdc.gov'), `Obsolete storage source: ${lang}`);
@@ -96,10 +99,14 @@ console.log(`Checked ${count} HTML files: local links, fragments, language parit
 
 const audience = await readFile(new URL('assets/audience.js', root), 'utf8');
 const requests = [];
+const listeners = new Map();
 const context = {
-  document: { currentScript: { dataset: { token: 'phc_test', page: '/fr/privacy/' } } },
+  document: {
+    currentScript: { dataset: { token: 'phc_test', page: '/fr/' } },
+    addEventListener: (event, listener) => { listeners.set(event, listener); },
+  },
   navigator: {},
-  location: { origin: 'https://milkee-app.github.io', href: 'https://milkee-app.github.io/fr/privacy/?token=private#private' },
+  location: { origin: 'https://milkee-app.github.io', href: 'https://milkee-app.github.io/fr/?token=private#private' },
   fetch: async (...args) => { requests.push(args); },
 };
 runInNewContext(audience, context);
@@ -108,20 +115,49 @@ const [endpoint, request] = requests[0];
 assert.equal(endpoint, 'https://eu.i.posthog.com/capture/');
 assert.equal(request.credentials, 'omit');
 assert.equal(request.referrerPolicy, 'no-referrer');
-assert.deepEqual(JSON.parse(request.body), {
+const pageview = {
   api_key: 'phc_test',
   event: '$pageview',
   distinct_id: 'anonymous',
   properties: {
     source: 'milkee_website',
     $host: 'milkee-app.github.io',
-    $pathname: '/fr/privacy/',
-    $current_url: 'https://milkee-app.github.io/fr/privacy/',
+    $pathname: '/fr/',
+    $current_url: 'https://milkee-app.github.io/fr/',
     $process_person_profile: false,
     $geoip_disable: true,
     $ip: '0.0.0.0',
   },
+};
+assert.deepEqual(JSON.parse(request.body), pageview);
+assert.equal(request.keepalive, true);
+
+const select = (value, matches = true) => listeners.get('change')({ target: { matches: () => matches, value } });
+const open = audienceLink => listeners.get('click')({
+  target: { closest: () => audienceLink ? { dataset: { audienceLink } } : null },
 });
-context.navigator.globalPrivacyControl = true;
-runInNewContext(audience, context);
-assert.equal(requests.length, 1);
+select('unreviewed');
+select('home', false);
+open(undefined);
+open('unreviewed');
+assert.equal(requests.length, 1, 'Only reviewed actions send events');
+select('inventory');
+select('sharing');
+select('home');
+open('app');
+open('google_play');
+const interactions = [
+  ['website_preview_selected', { screen: 'inventory' }],
+  ['website_preview_selected', { screen: 'sharing' }],
+  ['website_preview_selected', { screen: 'home' }],
+  ['website_navigation_clicked', { destination: 'app' }],
+  ['website_google_play_clicked', {}],
+].map(([event, properties]) => ({ ...pageview, event, properties: { ...pageview.properties, ...properties } }));
+assert.deepEqual(requests.slice(1).map(([, options]) => JSON.parse(options.body)), interactions);
+
+for (const navigator of [{ globalPrivacyControl: true }, { doNotTrack: '1' }]) {
+  listeners.clear();
+  runInNewContext(audience, { ...context, navigator });
+  assert.equal(listeners.size, 0);
+  assert.equal(requests.length, 6);
+}

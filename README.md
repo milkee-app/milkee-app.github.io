@@ -16,7 +16,7 @@ npm run preview
 
 The preview opens at http://127.0.0.1:4173/fr/ and maps production links to the local server without modifying the build output.
 
-Edit `content/{fr,en,es,zh,ka}.json` for translations, `assets/site.css` for presentation and `scripts/build.mjs` for page structure and official source URLs. All translations must keep the same page and section structure. Language links retain the current page. The website works without JavaScript and adds no cookies or analytics. Assets and fonts are hosted locally.
+Edit `content/{fr,en,es,zh,ka}.json` for translations, `assets/site.css` for presentation and `scripts/build.mjs` for page structure and official source URLs. All translations must keep the same page and section structure. Language links retain the current page. The website works without JavaScript. The audience script runs only when a public PostHog token is configured. Assets and fonts are hosted locally.
 
 ## Publishing
 
@@ -60,6 +60,16 @@ The account-deletion page currently documents in-app deletion only. There is no 
 
 GitHub Pages injects the public EU PostHog project token from the repository
 variable `POSTHOG_WEB_PROJECT_TOKEN`. Builds without it render without analytics.
-Filter `$pageview` by `source = milkee_website` and count events, grouped by
-`$pathname`. All views use the same placeholder ID, so unique-user and session
-metrics do not apply. The tracker sends no cookies, referrer or URL parameters.
+In PostHog, filter by `source = milkee_website` and use total event counts.
+Group by `$pathname` to compare pages or languages.
+
+| Event | When it fires | Breakdown |
+| --- | --- | --- |
+| `$pageview` | A tracked page loads | `$pathname` |
+| `website_navigation_clicked` | A visitor follows an instrumented link to the app section, storage guide, support or privacy | `destination` |
+| `website_preview_selected` | A visitor selects a different app preview by mouse, touch or keyboard | `screen` (home, inventory or sharing) |
+| `website_google_play_clicked` | A visitor follows a Google Play download link | `$pathname` |
+
+All events use the same placeholder ID. The tracker sends no cookies, referrer,
+URL parameters or visitor identifiers and respects Global Privacy Control and
+Do Not Track.
