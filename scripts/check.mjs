@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readdir, readFile, access } from 'node:fs/promises';
 import path from 'node:path';
+import { runInNewContext } from 'node:vm';
 import {createHash} from 'node:crypto';
 const root = new URL('../dist/',import.meta.url);
 const base = 'https://milkee-app.github.io/';
@@ -15,6 +16,14 @@ async function scan(dir) {
       assert(!/mailto:|thomas\.mosmant|Thomas Mosmant|app\.notion\.com/.test(html), `Unexpected personal information or old URL: ${file}`);
       assert(/<html lang="(en|fr|es|zh|ka)">/.test(html));
       assert(/<main\b/.test(html));
+      const scripts = [...html.matchAll(/<script[^>]*>/g)].map(match => match[0]);
+      const relative = file.pathname.slice(root.pathname.length);
+      const shouldTrack = !!process.env.POSTHOG_WEB_PROJECT_TOKEN && relative !== '404.html';
+      assert.equal(scripts.length, shouldTrack ? 1 : 0, `Unexpected script on ${relative}`);
+      if (shouldTrack) {
+        assert.match(scripts[0], /audience\.js\?v=[a-f0-9]{12}/);
+        assert(scripts[0].includes(`data-page="/${relative.replace(/index\.html$/, '')}"`));
+      }
       assert.equal((html.match(/<h1>/g)||[]).length,1,`One H1: ${file}`);
       const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
       assert.equal(ids.length,new Set(ids).size,`Duplicate IDs: ${file}`);
@@ -77,7 +86,6 @@ for(const lang of ['fr','en','es','zh','ka']) {
     assert(home.includes(`id="panel-${name}"`) && home.includes(`id="screen-${name}"`));
   }
   assert.equal((home.match(/type="radio"[^>]+checked/g)||[]).length,1);
-  assert(!home.includes('<script'), 'The demo must remain usable without JS');
   const nav = [...home.matchAll(/<nav[^>]* aria-label="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(nav).size,nav.length,'Each navigation landmark needs a distinct name');
   assert.match(await page('storage'),/1\.0\.9/, 'Storage settings differ between mobile versions');
@@ -85,3 +93,35 @@ for(const lang of ['fr','en','es','zh','ka']) {
 }
 
 console.log(`Checked ${count} HTML files: local links, fragments, language parity, metadata, image alternatives and public identity.`);
+
+const audience = await readFile(new URL('assets/audience.js', root), 'utf8');
+const requests = [];
+const context = {
+  document: { currentScript: { dataset: { token: 'phc_test', page: '/fr/privacy/' } } },
+  navigator: {},
+  location: { origin: 'https://milkee-app.github.io', href: 'https://milkee-app.github.io/fr/privacy/?token=private#private' },
+  fetch: async (...args) => { requests.push(args); },
+};
+runInNewContext(audience, context);
+assert.equal(requests.length, 1);
+const [endpoint, request] = requests[0];
+assert.equal(endpoint, 'https://eu.i.posthog.com/capture/');
+assert.equal(request.credentials, 'omit');
+assert.equal(request.referrerPolicy, 'no-referrer');
+assert.deepEqual(JSON.parse(request.body), {
+  api_key: 'phc_test',
+  event: '$pageview',
+  distinct_id: 'anonymous',
+  properties: {
+    source: 'milkee_website',
+    $host: 'milkee-app.github.io',
+    $pathname: '/fr/privacy/',
+    $current_url: 'https://milkee-app.github.io/fr/privacy/',
+    $process_person_profile: false,
+    $geoip_disable: true,
+    $ip: '0.0.0.0',
+  },
+});
+context.navigator.globalPrivacyControl = true;
+runInNewContext(audience, context);
+assert.equal(requests.length, 1);

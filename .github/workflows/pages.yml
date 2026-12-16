@@ -11,6 +11,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      POSTHOG_WEB_PROJECT_TOKEN: ${{ vars.POSTHOG_WEB_PROJECT_TOKEN }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6

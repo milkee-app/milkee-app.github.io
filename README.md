@@ -55,3 +55,11 @@ The import requires the expected run name and records dimensions, hashes, timest
 The publisher requested a GitHub-only public identity. No personal name, personal email or postal address is published. The legal page therefore provides limited publisher information and must not be represented as a complete statutory notice. No blanket legal compliance claim is made. Actual provider retention periods, processing regions and any required health-data legal basis need to be verified by the operator; this website does not invent them. Account deletion does not promise automatic deletion of historical analytics or support data. Requests containing private account information should use in-app support.
 
 The account-deletion page currently documents in-app deletion only. There is no private external request form or contact channel, and GitHub is not private messaging. Do not present this page as a complete Google Play web account-deletion flow until a private external request mechanism exists. The publisher declined to publish a personal email or supply a support alias during the review on 2026-12-02.
+
+## Website traffic
+
+GitHub Pages injects the public EU PostHog project token from the repository
+variable `POSTHOG_WEB_PROJECT_TOKEN`. Builds without it render without analytics.
+Filter `$pageview` by `source = milkee_website` and count events, grouped by
+`$pathname`. All views use the same placeholder ID, so unique-user and session
+metrics do not apply. The tracker sends no cookies, referrer or URL parameters.

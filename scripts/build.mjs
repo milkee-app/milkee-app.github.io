@@ -9,12 +9,19 @@ export const site = {
   milkStorage: 'https://www.lllfrance.org/vous-informer/fonds-documentaire/autres-textes-lll/1570-tableau-comparatif-des-durees-de-conservation-du-lait',
   faq: 'https://www.cofam-allaitement.org/recueil-transport-et-conservation-du-lait-maternel/',
 };
-const assetVersions = Object.fromEntries(await Promise.all(['site.css','milkee-family.webp','app-home-fr.png','app-inventory-fr.png','app-sharing-fr.png'].map(async name => [name, createHash('sha256').update(await readFile(new URL(`../assets/${name}`,import.meta.url))).digest('hex').slice(0,12)])));
+const assetVersions = Object.fromEntries(await Promise.all(['site.css','milkee-family.webp','app-home-fr.png','app-inventory-fr.png','app-sharing-fr.png','audience.js'].map(async name => [name, createHash('sha256').update(await readFile(new URL(`../assets/${name}`,import.meta.url))).digest('hex').slice(0,12)])));
 const asset = name => `${site.url}/assets/${name}?v=${assetVersions[name]}`;
 const languages = ['fr', 'en', 'es', 'zh', 'ka'];
 const slugs = ['', 'storage', 'privacy', 'terms', 'legal', 'support', 'delete-account'];
 const content = Object.fromEntries(await Promise.all(languages.map(async lang => [lang, JSON.parse(await readFile(new URL(`../content/${lang}.json`, import.meta.url), 'utf8'))])));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const posthogToken = process.env.POSTHOG_WEB_PROJECT_TOKEN;
+if (posthogToken && !/^phc_[a-zA-Z0-9_]+$/.test(posthogToken)) {
+  throw new Error('POSTHOG_WEB_PROJECT_TOKEN must be a public PostHog project token');
+}
+const audience = page => posthogToken
+  ? `<script defer src="${asset('audience.js')}" data-token="${posthogToken}" data-page="${page}"></script>`
+  : '';
 const url = (lang, slug = '') => `${site.url}/${lang}/${slug ? slug + '/' : ''}`;
 const a = (href, title) => `<a href="${esc(href)}">${esc(title)}</a>`;
 function switcher(lang, slug) {
@@ -22,7 +29,7 @@ function switcher(lang, slug) {
 }
 const revised = slug => ['', 'storage', 'legal', 'privacy', 'support'].includes(slug);
 const updated = (l,slug) => slug === 'privacy' ? l.privacyRevised : revised(slug) ? l.revised : l.updated;
-function shell(lang, slug, body) {
+function shell(lang, slug, body, page = new URL(url(lang, slug)).pathname) {
   const c = content[lang], l = c.labels, title = slug ? `${c.pages[slug].title} · Milkee` : `Milkee · ${c.tagline}`;
   const description = slug ? c.pages[slug].intro : c.description;
   return `<!doctype html>
@@ -30,7 +37,7 @@ function shell(lang, slug, body) {
 <meta name="description" content="${esc(description)}"><meta name="theme-color" content="#fffcf8"><link rel="canonical" href="${url(lang, slug)}">
 ${languages.map(l => `<link rel="alternate" hreflang="${l}" href="${url(l, slug)}">`).join('')}<link rel="alternate" hreflang="x-default" href="${url('fr', slug)}">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url(lang, slug)}"><meta property="og:image" content="${site.url}/assets/icon.png"><meta property="og:site_name" content="Milkee">
-<link rel="icon" type="image/png" href="${site.url}/assets/icon.png"><link rel="stylesheet" href="${asset('site.css')}"></head>
+<link rel="icon" type="image/png" href="${site.url}/assets/icon.png"><link rel="stylesheet" href="${asset('site.css')}">${audience(page)}</head>
 <body><a class="skip" href="#main">${l.skip}</a><header class="header wrap"><a class="brand" href="${url(lang)}" aria-label="Milkee · ${l.back}"><img src="${site.url}/assets/icon.png" width="40" height="40" alt="">milkee<span aria-hidden="true">.</span></a><nav class="primary-nav" aria-label="${l.primaryNav}">${a(slug ? url(lang) + '#app' : '#app', c.nav[0])}${a(url(lang, 'storage'), c.nav[1])}${a(url(lang, 'support'), c.nav[2])}</nav>${switcher(lang, slug)}</header>
 <main id="main">${body}</main><footer class="footer wrap"><div class="footer-brand"><a class="brand" href="${url(lang)}" aria-label="Milkee · ${l.back}">milkee<span aria-hidden="true">.</span></a><p>${l.footer}</p></div><nav aria-label="${l.footerNav}">${Object.keys(c.pages).map(p => a(url(lang,p), c.pages[p].title)).join('')}${a(site.github,l.contact)}</nav><p class="date">${updated(l,slug)}</p></footer></body></html>`;
 }
@@ -119,9 +126,9 @@ for (const lang of languages) for (const slug of slugs) {
   await writeFile(new URL('index.html',dir),shell(lang,slug,slug ? article(lang,slug) : home(lang)));
 }
 const chooser = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Milkee · Choose your language</title><meta name="description" content="Milkee — breast milk stash tracking. Choose your language."><link rel="stylesheet" href="${asset('site.css')}"><link rel="icon" href="${site.url}/assets/icon.png"><link rel="canonical" href="${site.url}/"></head><body><main class="chooser wrap"><a class="brand" href="${url('en')}">milkee.</a><h1>Every pouch counts.</h1><nav aria-label="Language">${languages.map(l=>`<a class="button secondary" lang="${l}" hreflang="${l}" href="${url(l)}">${content[l].name}</a>`).join('')}</nav></main></body></html>`;
-await writeFile(new URL('../dist/index.html',import.meta.url),shell('fr','',home('fr')));
+await writeFile(new URL('../dist/index.html',import.meta.url),shell('fr','',home('fr'),'/'));
 await writeFile(new URL('../dist/404.html',import.meta.url),chooser.replace('<title>Milkee · Choose your language</title>','<title>Milkee · 404</title>').replace('</head>','<meta name="robots" content="noindex"></head>').replace('<h1>Every pouch counts.</h1>','<h1>404</h1><p>Page not found · Page introuvable · Página no encontrada · 页面未找到 · გვერდი ვერ მოიძებნა</p>'));
 await writeFile(new URL('../dist/.nojekyll',import.meta.url),'');
 await writeFile(new URL('../dist/robots.txt',import.meta.url),`User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
-await writeFile(new URL('../dist/sitemap.xml',import.meta.url),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${languages.flatMap(lang=>slugs.map(slug=>`<url><loc>${url(lang,slug)}</loc><lastmod>${slug === 'privacy' ? '2026-12-14' : revised(slug) ? '2026-12-13' : '2026-12-07'}</lastmod></url>`)).join('')}</urlset>`);
+await writeFile(new URL('../dist/sitemap.xml',import.meta.url),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${languages.flatMap(lang=>slugs.map(slug=>`<url><loc>${url(lang,slug)}</loc><lastmod>${slug === 'privacy' ? '2026-12-16' : revised(slug) ? '2026-12-13' : '2026-12-07'}</lastmod></url>`)).join('')}</urlset>`);
 console.log(`Built ${languages.length * slugs.length} translated pages, homepage and 404.`);
